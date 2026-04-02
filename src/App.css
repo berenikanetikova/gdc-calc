@@ -1,21 +1,27 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-body {
+html, body, #root {
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  overflow: hidden;
   background: #080a0f;
+}
+
+body {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
 }
 
 .calc {
   display: flex;
   flex-direction: column;
-  height: 600px;
   width: 100%;
-  max-width: 380px;
+  height: 100%;
+  height: 100dvh;
+  max-width: 430px;
   background: #0c0d11;
-  border-radius: 16px;
   overflow: hidden;
   color: #dde2f0;
   position: relative;
@@ -68,6 +74,7 @@ body {
   background: #0a0b0e;
   min-height: 58px;
   display: flex; align-items: center; justify-content: flex-end;
+  flex-shrink: 0;
 }
 .dinput {
   font-family: monospace; font-size: 26px; color: #f0a030;
@@ -81,10 +88,16 @@ body {
 }
 @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-.keypad { padding: 8px 9px 10px; display: flex; flex-direction: column; gap: 5px; }
+.keypad {
+  padding: 8px 9px max(10px, env(safe-area-inset-bottom)) 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex-shrink: 0;
+}
 .krow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
 .k {
-  border: none; border-radius: 8px; cursor: pointer; height: 48px;
+  border: none; border-radius: 8px; cursor: pointer; height: 52px;
   font-size: 15px; font-weight: 500; font-family: sans-serif;
   display: flex; align-items: center; justify-content: center;
   user-select: none; -webkit-tap-highlight-color: transparent;
